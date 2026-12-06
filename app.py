@@ -102,18 +102,18 @@ BR_MAP_ID = 1
 TEAM_MODE = True
 TEAM_SIZE = 4
 TEAM_BOTS = 4
-START_MATCH_INTERVAL = 0.15
-NEW_MATCH_DELAY = 0.05
+START_MATCH_INTERVAL = 0.5
+NEW_MATCH_DELAY = 0.03
 MAX_MATCH_DURATION = 1500
 MATCH_IDLE_TIMEOUT = 30.0
 
-TEAM_PEER_WAIT_TIMEOUT = 10.0
-TEAM_CREATE_WAIT = 0.2
-TEAM_INVITE_CYCLE_WAIT = 0.2
-TEAM_INVITE_MAX_TIME = 30.0
-TEAM_HEARTBEAT_INTERVAL = 0.8
-TEAM_IDLE_ITERS_TEAM = 120
-TEAM_MEMBER_START_DELAY = 0.15
+TEAM_PEER_WAIT_TIMEOUT = 5.0
+TEAM_CREATE_WAIT = 0.1
+TEAM_INVITE_CYCLE_WAIT = 0.1
+TEAM_INVITE_MAX_TIME = 15.0
+TEAM_HEARTBEAT_INTERVAL = 0.5
+TEAM_IDLE_ITERS_TEAM = 20
+TEAM_MEMBER_START_DELAY = 0.5
 TEAM_FINAL_WAIT = 0.1
 TEAM_READY_DELAY = 0.1
 
@@ -1419,9 +1419,9 @@ async def play_game(server_ip_port: str, thunder: str, sharma: str, udp_key: str
         bot_state.log(f"[MATCH #{match_index}] UDP Handshake -> {server_ip_port} (DNS: {rip})", "info")
 
         # Deliver thunder (CMD 447) and sharma (CMD 448)
-        await asyncio.sleep(0.3)
+        await asyncio.sleep(0.1)
         await loop.sock_sendto(sock, bytes.fromhex(thunder), (rip, port))
-        await asyncio.sleep(0.2)
+        await asyncio.sleep(0.1)
         await loop.sock_sendto(sock, bytes.fromhex(sharma), (rip, port))
         bot_state.log(f"[MATCH #{match_index}] Startup Packets Delivered", "success")
 
@@ -1453,7 +1453,7 @@ async def play_game(server_ip_port: str, thunder: str, sharma: str, udp_key: str
             if bot_state.is_paused(uid_str):
                 break
             try:
-                resp, _ = await asyncio.wait_for(loop.sock_recvfrom(sock, 65535), timeout=2.0)
+                resp, _ = await asyncio.wait_for(loop.sock_recvfrom(sock, 65535), timeout=1.0)
                 if resp:
                     last_activity = time.time()
                     if len(resp) > 8:
@@ -1812,8 +1812,8 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
-            func_addrs = _gf(14) or "202.81.106.94:39699"
-            info_addrs = _gf(32) or "202.81.106.13:39801"
+            func_addrs = _gf(14) or "202.81.106.94:39643"
+            info_addrs = _gf(32) or "202.81.106.13:39864"
 
             account_data = {
                 "uid": str(uid),
@@ -1932,7 +1932,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
                     bot_state.log(f"[TEAM {group_id}] Invited bot UID {tuid}", "info")
                 except Exception:
                     pass
-                await asyncio.sleep(0.02)
+                await asyncio.sleep(0.1)
 
             # Loop sending ready and match start without spamming active search
             last_start_at = 0.0
@@ -1943,7 +1943,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
                         if not writer.is_closing():
                             writer.write(rdy)
                             await writer.drain()
-                        await asyncio.sleep(0.15)
+                        await asyncio.sleep(0.10)
                         # Start BR Match
                         sm = SALIM_start_match(int(account_id), key, iv, region=region)
                         if not writer.is_closing():
@@ -1953,7 +1953,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
                             bot_state.log(f"[TEAM {group_id}] BR Match Search Started by Leader {uid_str}", "info")
                     except Exception:
                         pass
-                await asyncio.sleep(0.5)
+                await asyncio.sleep(0.3)
 
         except asyncio.CancelledError:
             pass
@@ -1965,13 +1965,13 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
     coord_task = None
     writer = None
     try:
-        addrs = str(account_data.get("functional_addrs") or "202.81.106.94:39699").strip()
+        addrs = str(account_data.get("functional_addrs") or "202.81.106.94:39642").strip()
         if ":" in addrs:
             server_host, sport_s = addrs.split(":", 1)
             server_port = int(sport_s)
         else:
             server_host = addrs
-            server_port = 39699
+            server_port = 39642
 
         rip = await resolve_host_cloudflare(server_host)
         reader, writer = await asyncio.wait_for(asyncio.open_connection(rip, server_port, family=socket.AF_INET), timeout=8.0)
@@ -2032,7 +2032,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
                         total_len = 5 + flen
                         if 0 < flen <= 65536:
                             while len(recv_buf) < total_len:
-                                more = await asyncio.wait_for(reader.read(8192), timeout=2.0)
+                                more = await asyncio.wait_for(reader.read(8192), timeout=1.0)
                                 if not more:
                                     return b""
                                 recv_buf.extend(more)

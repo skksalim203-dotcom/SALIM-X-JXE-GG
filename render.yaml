@@ -3,5 +3,5 @@ services:
     name: jxe-web-panel
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    startCommand: python web_app.py
     plan: free
