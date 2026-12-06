@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JXE GLORY — Admin Panel</title>
+<title>SALIM — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -283,6 +283,67 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
   *{transition-duration:.1s!important}
 }
 </style>
+<style id="salim-premium-theme">
+
+/* SALIM PREMIUM DESIGN SYSTEM */
+:root{--bg:#08090d!important;--card:#12141b!important;--line:rgba(255,255,255,.09)!important;--line2:rgba(214,177,92,.25)!important;--gold:#d6b15c!important;--gold2:#f4d98b!important;--text:#f5f3ed!important;--dim:#a6a39a!important;--muted:#77766f!important;--green:#48d6a0!important;--red:#ff667d!important;--violet:#a78bfa!important}
+html{scroll-behavior:smooth} body{background-color:#08090d!important;color:#f5f3ed!important;font-family:Inter,system-ui,sans-serif!important}
+body:before{background:radial-gradient(ellipse at 12% 0%,rgba(214,177,92,.13),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(121,94,180,.10),transparent 34%)!important}
+.topbar,.top,.header,.navbar{background:rgba(10,11,16,.88)!important;border-color:rgba(214,177,92,.18)!important;backdrop-filter:blur(22px)!important}
+.tb-logo,.logo-box,.lg-ic,.logo-icon{background:linear-gradient(135deg,#f4d98b,#a77b2f)!important;color:#15120b!important;box-shadow:0 8px 28px rgba(214,177,92,.22)!important;border:1px solid rgba(255,230,165,.38)!important}
+.tb-brand,.brand-name,.brand h1{letter-spacing:1.5px!important}
+.card,.panel,.section,.stat-card,.metric-card,.login-card,.auth-card,.modal-content,.guild-card,.bot-card,.team-card,.user-card,.table-wrap,.box,.widget{background:linear-gradient(155deg,rgba(25,27,35,.97),rgba(14,15,21,.98))!important;border:1px solid rgba(214,177,92,.14)!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.24)!important}
+button,.btn,.tab,.action-btn{border-radius:11px!important;transition:transform .18s ease,border-color .18s ease,filter .18s ease!important}
+button:hover,.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-primary,.primary,.submit-btn,.active,.tab.active{background:linear-gradient(135deg,#f0d58b,#b88a3d)!important;color:#17130a!important;border:1px solid rgba(255,232,172,.45)!important;font-weight:800!important}
+input,select,textarea{background:#0b0d13!important;color:#f5f3ed!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;min-height:42px}input:focus,select:focus,textarea:focus{outline:none!important;border-color:#d6b15c!important;box-shadow:0 0 0 3px rgba(214,177,92,.12)!important}
+a{color:#e4c779} table{border-collapse:separate!important;border-spacing:0 6px!important} th{color:#d6b15c!important} td{border-color:rgba(255,255,255,.06)!important}
+.badge,.pill,.status{border-radius:999px!important}
+hr{border-color:rgba(255,255,255,.08)!important}
+/* keep long live dashboards naturally scrollable on phones */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important}
+@media(max-width:700px){body{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}.shell,.wrap{padding-left:13px!important;padding-right:13px!important}.card,.panel,.section,.stat-card,.guild-card,.bot-card{border-radius:15px!important}.topbar{position:sticky!important;top:0!important}.table-wrap{max-width:100%;overflow-x:auto!important}}
+
+</style>
+
+<style id="salim-premium-refresh">
+
+/* SALIM PREMIUM REFRESH — Admin */
+:root{--bg:#090b10;--panel:#111722;--panel2:#151e2b;--line:rgba(192,211,239,.12);--gold:#e7c77b;--gold2:#f6e6b7;--ink:#f5f7fb;--muted:#9aa8bb;--green:#5bd6a0;--red:#ff737d}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 8% -5%,rgba(231,199,123,.13),transparent 34%),radial-gradient(ellipse at 95% 12%,rgba(91,133,190,.12),transparent 30%),linear-gradient(145deg,#080a0f,#0d121b 55%,#090c12)!important;color:var(--ink)}
+#admin-content .shell{max-width:1500px}
+.topbar,.admin-intro,.admin-nav,.adm-bulk-bar,.stat-box,.card,.stat-strip,.admin-card,.row,.info,.modal,.adm-pop-card{border-color:var(--line)!important}
+.topbar,.admin-intro,.stat-box,.card,.row,.modal,.adm-pop-card{background:linear-gradient(145deg,rgba(22,30,43,.96),rgba(13,19,29,.96))!important;box-shadow:0 16px 45px rgba(0,0,0,.22)}
+.topbar{border-radius:20px!important;padding:16px 20px!important;backdrop-filter:blur(18px)}
+.tb-name,.intro-title,.card-title,.user-name{letter-spacing:-.025em}
+.intro-title{font-size:clamp(25px,3vw,36px)!important}
+.admin-nav{position:sticky;top:8px;z-index:20;backdrop-filter:blur(18px);border-radius:16px!important;background:rgba(13,19,29,.9)!important;padding:8px!important;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.admin-nav a{border-radius:11px!important;transition:all .2s ease}
+.admin-nav a.active,.admin-nav a:hover{background:rgba(231,199,123,.12)!important;color:var(--gold2)!important;box-shadow:inset 0 0 0 1px rgba(231,199,123,.2)!important}
+.adm-bulk-bar{padding:12px!important;border-radius:16px!important;background:rgba(17,23,34,.8)!important;gap:9px!important}
+.btn,.adm-chip-btn{border-radius:12px!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important}
+.btn:hover,.adm-chip-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-gold,.lg-btn,.adm-chip-btn.gold{background:linear-gradient(135deg,#f4dfaa,#d5b66a)!important;color:#17140c!important;border:1px solid rgba(255,235,180,.5)!important}
+.stat-box{border-radius:17px!important;min-height:116px}
+.card{border-radius:19px!important;padding:20px!important}
+.card-head{border-color:var(--line)!important}
+.admin-search,.lg-field input,.field input,.field textarea,.admin-card input,.admin-card select{border-radius:11px!important;background:#0b111a!important;border-color:var(--line)!important;color:var(--ink)!important}
+.row{border-radius:13px!important}
+.info{border-radius:13px!important}
+input,select,textarea,button{font:inherit}
+:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+@media(max-width:720px){.admin-nav{position:relative;top:auto;overflow-x:auto;flex-wrap:nowrap}.admin-nav a{white-space:nowrap}.adm-bulk-bar{display:grid;grid-template-columns:1fr 1fr}.card{padding:15px!important}}
+
+
+.master-lock-card{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:18px 0;padding:22px;border:1px solid rgba(231,199,123,.28);border-radius:20px;background:linear-gradient(120deg,rgba(68,52,25,.25),rgba(17,25,37,.96) 55%);box-shadow:0 18px 46px rgba(0,0,0,.24)}
+.master-lock-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}.master-lock-card h2{margin:8px 0 5px;font-size:23px;color:var(--ink)}.master-lock-copy p{margin:0;max-width:690px;color:var(--muted);font-size:12px;line-height:1.65}
+.master-lock-status{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:8px 12px;border-radius:99px;background:rgba(91,214,160,.09);color:#9aefc6;font-size:11px;font-weight:900}
+.master-lock-status.is-locked{background:rgba(255,115,125,.1);color:#ff9ca3}.master-lock-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px currentColor}.is-locked .master-lock-dot{background:var(--red)}
+.master-lock-actions{display:flex;flex-wrap:wrap;gap:9px;min-width:220px}.master-lock-actions .btn{min-height:43px}.master-lock-actions button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5)}
+.master-lock-note{flex-basis:100%;margin-top:-8px;color:#aebbd0;font-size:10px;line-height:1.5}
+@media(max-width:760px){.master-lock-card{display:block;padding:17px}.master-lock-actions{margin-top:15px;min-width:0}.master-lock-actions .btn{flex:1}}
+
+</style>
 </head>
 <body>
 
@@ -309,12 +370,28 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
     <div class="topbar">
         <div class="tb-left">
             <div class="tb-ic"><img src="../assets/guild-emblem.png?v=2" alt=""></div>
-            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">JXE GLORY • Master Control</div></div>
+            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">SALIM • Master Control</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
     </div>
 
-    <div class="admin-intro"><div><div class="intro-kicker">JXE GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    
+    <!-- Global Master OFF Lock -->
+    <section class="master-lock-card" id="master-lock-card" aria-labelledby="master-lock-title">
+      <div class="master-lock-copy">
+        <div class="master-lock-kicker"><i class="fa-solid fa-shield-halved"></i> GLOBAL WORKER CONTROL</div>
+        <h2 id="master-lock-title">Master OFF Lock</h2>
+        <p id="master-lock-description">When enabled, the server must reject every new launch, resume and restart request. Only Super Admin can release this lock.</p>
+        <div class="master-lock-status" id="master-lock-status" role="status" aria-live="polite"><span class="master-lock-dot"></span><span>Checking server lock status…</span></div>
+      </div>
+      <div class="master-lock-actions">
+        <button class="btn btn-danger" id="master-lock-off" type="button" onclick="setMasterLock(true)"><i class="fa-solid fa-power-off"></i> MASTER OFF</button>
+        <button class="btn btn-gold" id="master-lock-on" type="button" onclick="setMasterLock(false)" disabled><i class="fa-solid fa-unlock"></i> Release Lock (Super Admin)</button>
+      </div>
+      <div class="master-lock-note" id="master-lock-note">Control is enforced only when the backend implements the master-lock API and validates the Super Admin role.</div>
+    </section>
+
+    <div class="admin-intro"><div><div class="intro-kicker">SALIM · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
@@ -926,7 +1003,54 @@ async function logout(){
     location.href = "/admin-panel";
 }
 
+
+/* Global Master OFF Lock UI. Authorization must be enforced by the server. */
+let _masterLockState = { locked: false, is_super_admin: false, supported: false };
+function renderMasterLock(){
+    const status=document.getElementById("master-lock-status");
+    const off=document.getElementById("master-lock-off");
+    const on=document.getElementById("master-lock-on");
+    const note=document.getElementById("master-lock-note");
+    if(!status||!off||!on)return;
+    const locked=!!_masterLockState.locked;
+    status.className="master-lock-status "+(locked?"is-locked":"is-open");
+    status.innerHTML='<span class="master-lock-dot"></span><span>'+(locked?'MASTER OFF — all launches must be blocked':'MASTER ON — launch controls available')+'</span>';
+    off.disabled=locked;
+    on.disabled=!locked||!_masterLockState.is_super_admin;
+    note.textContent=_masterLockState.supported
+      ? (locked?'Global lock is active. Only Super Admin can release it.':'Server lock API connected. State is controlled by the server.')
+      : 'Backend API not connected yet. This screen alone cannot stop workers or secure launch routes.';
+}
+async function loadMasterLock(){
+    try{
+      const r=await fetch('/api/admin/master-lock',{credentials:'same-origin',cache:'no-store'});
+      const d=await r.json();
+      if(!r.ok||!d.ok)throw new Error(d.error||'Master lock API unavailable');
+      _masterLockState={locked:!!d.locked,is_super_admin:!!d.is_super_admin,supported:true};
+    }catch(e){
+      _masterLockState={locked:false,is_super_admin:false,supported:false};
+    }
+    renderMasterLock();
+}
+async function setMasterLock(locked){
+    const button=document.getElementById(locked?'master-lock-off':'master-lock-on');
+    if(!button||button.disabled)return;
+    if(!confirm(locked?'MASTER OFF করলে সব bot/worker থামবে এবং নতুন launch বন্ধ হবে। চালু করবেন?':'শুধু Super Admin এই lock খুলতে পারবেন। নিশ্চিত?'))return;
+    button.disabled=true;
+    try{
+      const r=await fetch('/api/admin/master-lock',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({locked})});
+      const d=await r.json();
+      if(!r.ok||!d.ok)throw new Error(d.error||'Request rejected');
+      await loadMasterLock();
+      toast(locked?'Master OFF lock enabled':'Master lock released','success');
+    }catch(e){
+      toast(e.message||'Master lock update failed','error');
+      await loadMasterLock();
+    }finally{renderMasterLock();}
+}
+
 checkSession();
+loadMasterLock();
 document.getElementById("pw-toggle").addEventListener("click",()=>{
     const password=document.getElementById("pw"),button=document.getElementById("pw-toggle"),visible=password.type==="password";
     password.type=visible?"text":"password";button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible?"Hide password":"Show password");button.innerHTML=visible?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';

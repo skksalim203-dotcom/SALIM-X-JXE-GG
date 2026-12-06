@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JXE GLORY — Sign In</title>
+<title>SALIM — Sign In</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -125,13 +125,56 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
 }
 </style>
+<style id="salim-premium-theme">
+
+/* SALIM PREMIUM DESIGN SYSTEM */
+:root{--bg:#08090d!important;--card:#12141b!important;--line:rgba(255,255,255,.09)!important;--line2:rgba(214,177,92,.25)!important;--gold:#d6b15c!important;--gold2:#f4d98b!important;--text:#f5f3ed!important;--dim:#a6a39a!important;--muted:#77766f!important;--green:#48d6a0!important;--red:#ff667d!important;--violet:#a78bfa!important}
+html{scroll-behavior:smooth} body{background-color:#08090d!important;color:#f5f3ed!important;font-family:Inter,system-ui,sans-serif!important}
+body:before{background:radial-gradient(ellipse at 12% 0%,rgba(214,177,92,.13),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(121,94,180,.10),transparent 34%)!important}
+.topbar,.top,.header,.navbar{background:rgba(10,11,16,.88)!important;border-color:rgba(214,177,92,.18)!important;backdrop-filter:blur(22px)!important}
+.tb-logo,.logo-box,.lg-ic,.logo-icon{background:linear-gradient(135deg,#f4d98b,#a77b2f)!important;color:#15120b!important;box-shadow:0 8px 28px rgba(214,177,92,.22)!important;border:1px solid rgba(255,230,165,.38)!important}
+.tb-brand,.brand-name,.brand h1{letter-spacing:1.5px!important}
+.card,.panel,.section,.stat-card,.metric-card,.login-card,.auth-card,.modal-content,.guild-card,.bot-card,.team-card,.user-card,.table-wrap,.box,.widget{background:linear-gradient(155deg,rgba(25,27,35,.97),rgba(14,15,21,.98))!important;border:1px solid rgba(214,177,92,.14)!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.24)!important}
+button,.btn,.tab,.action-btn{border-radius:11px!important;transition:transform .18s ease,border-color .18s ease,filter .18s ease!important}
+button:hover,.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-primary,.primary,.submit-btn,.active,.tab.active{background:linear-gradient(135deg,#f0d58b,#b88a3d)!important;color:#17130a!important;border:1px solid rgba(255,232,172,.45)!important;font-weight:800!important}
+input,select,textarea{background:#0b0d13!important;color:#f5f3ed!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;min-height:42px}input:focus,select:focus,textarea:focus{outline:none!important;border-color:#d6b15c!important;box-shadow:0 0 0 3px rgba(214,177,92,.12)!important}
+a{color:#e4c779} table{border-collapse:separate!important;border-spacing:0 6px!important} th{color:#d6b15c!important} td{border-color:rgba(255,255,255,.06)!important}
+.badge,.pill,.status{border-radius:999px!important}
+hr{border-color:rgba(255,255,255,.08)!important}
+/* keep long live dashboards naturally scrollable on phones */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important}
+@media(max-width:700px){body{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}.shell,.wrap{padding-left:13px!important;padding-right:13px!important}.card,.panel,.section,.stat-card,.guild-card,.bot-card{border-radius:15px!important}.topbar{position:sticky!important;top:0!important}.table-wrap{max-width:100%;overflow-x:auto!important}}
+
+</style>
+
+<style id="salim-premium-refresh">
+
+/* SALIM PREMIUM REFRESH — Authentication */
+:root{--gold:#e8c879;--gold2:#f7e8bd;--ink:#f5f7fb;--muted:#9eacbf}
+html,body{min-height:100%;background:radial-gradient(ellipse at 18% 10%,rgba(232,200,121,.16),transparent 35%),radial-gradient(ellipse at 85% 88%,rgba(80,128,190,.16),transparent 38%),linear-gradient(145deg,#070a10,#101827 55%,#080b12)!important;color:var(--ink)}
+body{display:flex;align-items:center;justify-content:center;padding:22px!important}
+.card{width:min(100%,440px)!important;padding:clamp(24px,5vw,38px)!important;border:1px solid rgba(210,225,247,.14)!important;border-radius:25px!important;background:linear-gradient(150deg,rgba(22,31,46,.97),rgba(11,17,27,.98))!important;box-shadow:0 30px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.04)!important;backdrop-filter:blur(22px)}
+.logo-box{border-radius:17px!important;background:linear-gradient(135deg,#f3dfaa,#c9a85f)!important;box-shadow:0 12px 32px rgba(220,185,105,.2)!important}
+.brand-name{letter-spacing:3px!important}
+.brand-sub{color:#aebbd0!important}
+.tabs{background:#0b111b!important;border-color:rgba(210,225,247,.12)!important;border-radius:13px!important;padding:5px!important}
+.tab{border-radius:10px!important;color:#9ba9bd!important}
+.tab.active{background:linear-gradient(135deg,#f3dfaa,#d2b36d)!important;color:#17140d!important;box-shadow:0 8px 22px rgba(220,185,105,.18)!important}
+.field input{min-height:50px!important;border-radius:12px!important;background:#0a111b!important;border-color:rgba(210,225,247,.15)!important;color:#f5f7fb!important}
+.field input:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(232,200,121,.12)!important}
+.btn{min-height:52px!important;border-radius:13px!important;background:linear-gradient(135deg,#f3dfaa,#d2b36d)!important;color:#17140d!important;box-shadow:0 12px 28px rgba(220,185,105,.18)!important}
+.foot{border-color:rgba(210,225,247,.12)!important;color:#8493a9!important}
+:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+
+</style>
 </head>
 <body>
 <div class="card">
     <div class="logo-row">
         <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
         <div>
-            <div class="brand-name">JXE GLORY</div>
+            <div class="brand-name">SALIM</div>
             <div class="brand-sub">Bot Control Panel</div>
         </div>
     </div>
