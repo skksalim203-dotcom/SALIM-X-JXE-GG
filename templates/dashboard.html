@@ -730,6 +730,13 @@ input,select,textarea{border-radius:11px!important}
 :focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
 @media(max-width:600px){.topbar{padding-top:calc(9px + env(safe-area-inset-top))!important}.card,.guild-card{box-shadow:0 10px 28px rgba(0,0,0,.2)!important}}
 
+/* Clean, responsive control-panel finish */
+.topbar{border-bottom:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 28px rgba(0,0,0,.2)!important}
+.card,.guild-card,.buy-banner,.glory-chart-card{border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important}
+.card-head{gap:12px}.tb-pill{border-radius:999px!important}.avatar-menu button{min-height:42px;border-radius:10px}
+#admin-panel-link{display:none;color:#e7d7a8!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(216,207,188,.75)!important;outline-offset:2px}
+@media(max-width:600px){.shell{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.card,.guild-card{border-radius:16px!important}.tb-right{gap:6px}.avatar-menu{right:10px;max-width:calc(100vw - 20px)}}
 </style>
 </head>
 <body>
@@ -749,6 +756,7 @@ input,select,textarea{border-radius:11px!important}
 
 <div class="avatar-menu" id="avatar-menu">
     <div style="padding:8px 14px;font-size:10px;color:#555;text-transform:uppercase;letter-spacing:1px;font-weight:800" id="avatar-uname">@user</div>
+    <button id="admin-panel-link" onclick="location.href='/admin-panel';"><i class="fa-solid fa-shield-halved"></i>Admin Panel</button>
     <button onclick="switchTab('account', document.querySelector('[data-tab=&quot;account&quot;]')); closeAvatarMenu();"><i class="fa-solid fa-gear"></i>Account Settings</button>
     <button class="danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
 </div>
@@ -1025,6 +1033,8 @@ async function loadMe(){
         const d = await r.json();
         if(!d.ok){ location.href = "/"; return; }
         me = d;
+        const adminLink=document.getElementById("admin-panel-link");
+        if(adminLink) adminLink.style.display=d.is_admin?"flex":"none";
         document.getElementById("credits-value").innerText = d.credits;
         const initial = (d.username || "U")[0].toUpperCase();
         document.getElementById("tb-avatar").innerText = initial;
@@ -1041,10 +1051,16 @@ function updateLaunchButton(){
     const btn = document.getElementById("launch-btn");
     const txt = document.getElementById("launch-text");
     if(btn.dataset.loading === "true") return;
-    if(me.credits >= count){
+    const ctl = me.system_controls || {};
+    const blocked = !!ctl.master_locked || ctl.create_enabled === false || ctl.launch_enabled === false || ctl.run_enabled === false;
+    if(blocked){
+        btn.disabled = true;
+        btn.classList.add("insufficient");
+        txt.innerText = ctl.master_locked ? "System Locked by Owner" : (ctl.create_enabled === false ? "Creation Disabled by Admin" : (ctl.run_enabled === false ? "Bot Running Disabled" : "Launch Disabled by Admin"));
+    } else if(me.is_admin || me.credits >= count){
         btn.disabled = false;
         btn.classList.remove("insufficient");
-        txt.innerText = "Launch Guild";
+        txt.innerText = me.is_admin ? "Launch as Admin" : "Launch Guild";
     } else {
         btn.disabled = true;
         btn.classList.add("insufficient");
@@ -2055,7 +2071,9 @@ async function launchGroup(){
     const count = parseInt(document.getElementById("g-count").value, 10);
     const region = document.getElementById("g-region").value;
     if(!clan){ toast("Enter Clan ID", "error"); return; }
-    if(me.credits < count){ toast("Not enough credits", "error"); return; }
+    const ctl = me.system_controls || {};
+    if(ctl.master_locked || ctl.create_enabled === false || ctl.launch_enabled === false || ctl.run_enabled === false){toast(ctl.master_locked?"System locked by Owner":"Creation or launch is disabled by Admin","error");return;}
+    if(!me.is_admin && me.credits < count){ toast("Not enough credits", "error"); return; }
 
     const launchButton = document.getElementById("launch-btn");
     launchButton.dataset.loading = "true";

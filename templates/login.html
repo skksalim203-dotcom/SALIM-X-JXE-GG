@@ -181,7 +181,7 @@ body{display:flex;align-items:center;justify-content:center;padding:22px!importa
 
     <div class="tabs">
         <button class="tab active" onclick="switchTab('login',this)">Login</button>
-        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+        <button class="tab" id="register-tab" onclick="switchTab('register',this)" style="display:none">Sign Up</button>
     </div>
 
     <form onsubmit="submitForm(event)">
@@ -205,6 +205,10 @@ body{display:flex;align-items:center;justify-content:center;padding:22px!importa
 
 <script>
 let mode = "login";
+fetch("/api/public/config",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  const tab=document.getElementById("register-tab");
+  if(tab) tab.style.display=d.registration_enabled?"inline-flex":"none";
+}).catch(()=>{});
 
 function switchTab(m, btn){
     mode = m;

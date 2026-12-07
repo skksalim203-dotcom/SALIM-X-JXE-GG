@@ -343,6 +343,10 @@ input,select,textarea,button{font:inherit}
 .master-lock-note{flex-basis:100%;margin-top:-8px;color:#aebbd0;font-size:10px;line-height:1.5}
 @media(max-width:760px){.master-lock-card{display:block;padding:17px}.master-lock-actions{margin-top:15px;min-width:0}.master-lock-actions .btn{flex:1}}
 
+/* Clean responsive admin layout */
+.admin-intro{align-items:center}.intro-title{letter-spacing:-.5px}.stat-box,.card,.master-lock-card{border-radius:16px!important}.adm-bulk-bar{gap:8px}.adm-chip-btn,.adm-sm{transition:background .16s ease,border-color .16s ease,transform .16s ease}.adm-chip-btn:hover,.adm-sm:hover{transform:translateY(-1px)}
+#global-controls .info{margin:0;padding:10px 12px;border-radius:10px}.field select{width:100%;min-height:42px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:#f4f1e8}
+@media(max-width:720px){.stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}.eng-grid{grid-template-columns:1fr!important}.adm-bulk-bar{grid-template-columns:1fr 1fr}.admin-tools{grid-template-columns:1fr}.admin-tools>.btn{width:100%}.row{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -388,10 +392,37 @@ input,select,textarea,button{font:inherit}
         <button class="btn btn-danger" id="master-lock-off" type="button" onclick="setMasterLock(true)"><i class="fa-solid fa-power-off"></i> MASTER OFF</button>
         <button class="btn btn-gold" id="master-lock-on" type="button" onclick="setMasterLock(false)" disabled><i class="fa-solid fa-unlock"></i> Release Lock (Super Admin)</button>
       </div>
-      <div class="master-lock-note" id="master-lock-note">Control is enforced only when the backend implements the master-lock API and validates the Super Admin role.</div>
+      <div class="master-lock-note" id="master-lock-note">Server-side global lock: all launch, create, run, resume and restart routes are checked by the backend.</div>
     </section>
 
-    <div class="admin-intro"><div><div class="intro-kicker">SALIM · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    <div class="grid" style="margin:14px 0">
+      <section class="card" id="global-controls">
+        <div class="card-head"><div class="card-ic"><i class="fa-solid fa-sliders"></i></div><div class="card-title">Platform Controls</div></div>
+        <div class="card-body" style="display:grid;gap:10px">
+          <label class="info" style="display:flex;align-items:center;gap:10px"><input id="ctl-registration" type="checkbox" style="width:18px;height:18px"> Public Sign Up</label>
+          <label class="info" style="display:flex;align-items:center;gap:10px"><input id="ctl-create" type="checkbox" checked style="width:18px;height:18px"> Allow Bot / Script Creation</label>
+          <label class="info" style="display:flex;align-items:center;gap:10px"><input id="ctl-launch" type="checkbox" checked style="width:18px;height:18px"> Allow New Launches</label>
+          <label class="info" style="display:flex;align-items:center;gap:10px"><input id="ctl-run" type="checkbox" checked style="width:18px;height:18px"> Allow Run / Resume / Restart</label>
+          <button class="btn btn-gold" type="button" onclick="savePlatformControls()"><i class="fa-solid fa-check"></i> Save Platform Controls</button>
+          <div class="msg" id="ctl-msg"></div>
+        </div>
+      </section>
+      <section class="card" id="admin-launch">
+        <div class="card-head"><div class="card-ic"><i class="fa-solid fa-rocket"></i></div><div class="card-title">Admin Launch Console</div></div>
+        <div class="card-body">
+          <div class="info"><i class="fa-solid fa-circle-info"></i><div>Owner/Admin can launch from here without deducting user credits. Launch is still subject to global system locks and server capacity.</div></div>
+          <div class="field"><label>Clan / Guild ID</label><input id="adm-launch-clan" type="text" placeholder="Enter clan ID"></div>
+          <div class="eng-grid">
+            <div class="field"><label>Region</label><select id="adm-launch-region"><option>BD</option><option>IND</option><option>BR</option><option>US</option><option>ME</option><option>SG</option></select></div>
+            <div class="field"><label>Bot Count (1–100)</label><input id="adm-launch-count" type="number" min="1" max="100" value="4"></div>
+          </div>
+          <button class="btn btn-gold" type="button" style="width:100%;justify-content:center" onclick="adminLaunch()"><i class="fa-solid fa-play"></i> Launch as Admin</button>
+          <div class="msg" id="adm-launch-msg"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="admin-intro"><div><div class="intro-kicker">SALIM · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, roles, balances, live bots, and system availability from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
@@ -507,15 +538,22 @@ input,select,textarea,button{font:inherit}
     <div class="card section-card" id="users">
         <div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
             <div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">All Users</div></div>
-            <button class="adm-chip-btn gold" type="button" onclick="toggleCreateUserBox()"><i class="fa-solid fa-user-plus"></i>New User</button>
+            <div class="adm-acts"><button class="adm-chip-btn gold" type="button" onclick="toggleCreateUserBox()"><i class="fa-solid fa-user-plus"></i>New User</button><button class="adm-chip-btn" id="create-admin-toggle" type="button" style="display:none" onclick="toggleCreateAdminBox()"><i class="fa-solid fa-user-shield"></i>New Admin</button></div>
         </div>
         <div id="create-user-box" style="display:none;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)">
             <div class="eng-grid" style="grid-template-columns:1fr 1fr 110px auto;align-items:end">
                 <div class="field" style="margin:0"><label>Username</label><input id="nu-name" type="text" placeholder="username"></div>
-                <div class="field" style="margin:0"><label>Password (≥4)</label><input id="nu-pw" type="text" placeholder="password"></div>
+                <div class="field" style="margin:0"><label>Password (≥4)</label><input id="nu-pw" type="password" placeholder="password"></div>
                 <div class="field" style="margin:0"><label>Credits</label><input id="nu-cr" type="number" min="0" value="4"></div>
                 <button class="btn btn-gold" type="button" onclick="admCreateUser()" style="height:42px"><i class="fa-solid fa-check"></i> Create</button>
             </div>
+        </div>
+        <div id="create-admin-box" style="display:none;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(226,192,109,.035)">
+          <div class="eng-grid" style="grid-template-columns:1fr 1fr auto;align-items:end">
+            <div class="field" style="margin:0"><label>Admin Username</label><input id="na-name" type="text" placeholder="adminname"></div>
+            <div class="field" style="margin:0"><label>Password (≥4)</label><input id="na-pw" type="password" placeholder="Set password"></div>
+            <button class="btn btn-gold" type="button" onclick="admCreateAdmin()" style="height:42px"><i class="fa-solid fa-user-shield"></i> Create Admin</button>
+          </div>
         </div>
         <div class="scroll" id="users-box"><div class="empty"><i class="fa-solid fa-users"></i>Loading...</div></div>
     </div>
@@ -567,7 +605,7 @@ async function submitPw(e){
     try{
         const r = await fetch("/api/admin/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password: pw})});
         const d = await r.json();
-        if(d.ok){ showAdminContent(); }
+        if(d.ok){ _adminRole = d.is_owner ? "owner" : "admin"; showAdminContent(); }
         else { err.innerText = d.error || "Wrong password"; }
     }catch(ex){ err.innerText = "Network error"; }
     finally{loginButton.disabled = false;loginButton.innerHTML = '<i class="fa-solid fa-unlock"></i> Unlock Admin';}
@@ -577,8 +615,11 @@ let _admTouchUntil = 0;
 window.addEventListener("touchmove", ()=>{ _admTouchUntil = Date.now() + 900; }, {passive:true});
 window.addEventListener("scroll", ()=>{ if(window.innerWidth <= 768) _admTouchUntil = Date.now() + 700; }, {passive:true});
 
+let _adminRole = "admin";
 function showAdminContent(){
     document.getElementById("login-screen").style.display = "none";
+    const ownerToggle = document.getElementById("create-admin-toggle");
+    if(ownerToggle) ownerToggle.style.display = _adminRole === "owner" ? "inline-flex" : "none";
     document.getElementById("admin-content").style.display = "block";
     refreshAll();
     setInterval(()=>{
@@ -589,14 +630,14 @@ function showAdminContent(){
 }
 
 async function refreshAll(){
-    loadStats(); loadSquads(); loadLogs(); loadEngineSettings(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
+    loadStats(); loadSquads(); loadLogs(); loadEngineSettings(); loadCoupons(); loadUsers(); loadNotices(); loadHistory(); loadPlatformControls();
 }
 
 async function checkSession(){
     try{
         const r = await fetch("/api/auth/me");
         const d = await r.json();
-        if(d.ok && d.is_admin) showAdminContent();
+        if(d.ok && d.is_admin){ _adminRole = d.is_owner ? "owner" : "admin"; showAdminContent(); }
     }catch(e){}
 }
 
@@ -946,18 +987,47 @@ async function loadUsers(){
         const d = await r.json();
         const box = document.getElementById("users-box");
         if(!d.ok || !d.users || !d.users.length){ box.innerHTML = '<div class="empty"><i class="fa-solid fa-users"></i>No users yet</div>'; return; }
-        box.innerHTML = d.users.map(u => `
-            <div class="row" style="flex-wrap:wrap;gap:10px">
-                <div style="flex:1;min-width:150px"><div class="user-name">${esc(u.username)} <span style="color:#ecd084;font-family:JetBrains Mono,monospace;font-size:12px">(${u.credits} cr)</span></div>
-                    <div class="user-meta">${(u.guilds||[]).length} squads launched</div></div>
-                <div class="adm-acts">
-                    <button class="adm-sm gold" type="button" onclick="admQuickCredit('${esc(u.username)}',10)">+10</button>
-                    <button class="adm-sm" type="button" onclick="admQuickCredit('${esc(u.username)}',-10)">-10</button>
-                    <button class="adm-sm" type="button" onclick="admResetPw('${esc(u.username)}')"><i class="fa-solid fa-key"></i>PW</button>
-                    <button class="adm-sm danger" type="button" onclick="admDeleteUser('${esc(u.username)}')"><i class="fa-solid fa-trash"></i></button>
+        box.innerHTML = d.users.map(u => {
+            const role = u.is_owner ? "OWNER" : (u.is_admin ? "ADMIN" : "USER");
+            const state = u.active === false ? "DISABLED" : "ACTIVE";
+            const privileged = u.is_owner || (u.is_admin && _adminRole !== "owner");
+            return `<div class="row" style="flex-wrap:wrap;gap:10px">
+                <div style="flex:1;min-width:180px">
+                  <div class="user-name">${esc(u.username)} <span style="color:#ecd084;font-family:JetBrains Mono,monospace;font-size:11px">(${Number(u.credits||0).toLocaleString()} cr)</span></div>
+                  <div class="user-meta"><b>${role}</b> · ${state} · ${u.total_squads||0} squads · ${u.total_bots||0} bots created · ${u.running_bots||0} running · ${u.live_squads||0} live squads</div>
                 </div>
-            </div>`).join("");
+                <div class="adm-acts">
+                    ${!u.is_admin && !u.is_owner ? `<button class="adm-sm gold" type="button" onclick="admQuickCredit('${esc(u.username)}',10)">+10</button><button class="adm-sm" type="button" onclick="admQuickCredit('${esc(u.username)}',-10)">-10</button>` : ``}
+                    ${!privileged ? `<button class="adm-sm" type="button" onclick="admResetPw('${esc(u.username)}')"><i class="fa-solid fa-key"></i>PW</button><button class="adm-sm ${u.active===false?'gold':'danger'}" type="button" onclick="admSetActive('${esc(u.username)}',${u.active===false?'true':'false'})">${u.active===false?'Enable':'Disable'}</button><button class="adm-sm danger" type="button" onclick="admDeleteUser('${esc(u.username)}')"><i class="fa-solid fa-trash"></i></button>` : ``}
+                    ${_adminRole==='owner' && u.is_admin && !u.is_owner ? `<button class="adm-sm" type="button" onclick="admSetRole('${esc(u.username)}',false)">Demote</button>` : ``}
+                    ${_adminRole==='owner' && !u.is_admin && !u.is_owner ? `<button class="adm-sm gold" type="button" onclick="admSetRole('${esc(u.username)}',true)">Make Admin</button>` : ``}
+                </div>
+            </div>`;
+        }).join("");
     }catch(e){}
+}
+
+async function admCreateAdmin(){
+    if(_adminRole !== "owner"){ toast("Only Owner can create Admins","error"); return; }
+    const username=(document.getElementById("na-name")?.value||"").trim().toLowerCase();
+    const password=(document.getElementById("na-pw")?.value||"").trim();
+    if(username.length<3||password.length<4){toast("Username min 3 and password min 4 characters","error");return;}
+    try{
+      const r=await fetch("/api/admin/user/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,action:"create_admin",password})});
+      const d=await r.json();
+      toast(d.ok?`Admin @${username} created`:d.error||"Failed",d.ok?"success":"error");
+      if(d.ok){document.getElementById("na-name").value="";document.getElementById("na-pw").value="";toggleCreateAdminBox();loadUsers();}
+    }catch(e){toast("Network error","error");}
+}
+function toggleCreateAdminBox(){const el=document.getElementById("create-admin-box");if(el)el.style.display=el.style.display==="none"?"block":"none";}
+async function admSetActive(username,active){
+  if(!(await adminConfirm(active?"Enable User":"Disable User",`${active?"Enable":"Disable"} @${username}?`)))return;
+  try{const r=await fetch("/api/admin/user/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,action:"set_active",active})});const d=await r.json();toast(d.ok?`${username} ${active?"enabled":"disabled"}`:d.error||"Failed",d.ok?"success":"error");loadUsers();}catch(e){toast("Network error","error");}
+}
+async function admSetRole(username,is_admin){
+  if(_adminRole!=="owner")return;
+  if(!(await adminConfirm(is_admin?"Promote to Admin":"Demote Admin",`${is_admin?"Promote":"Demote"} @${username}?`)))return;
+  try{const r=await fetch("/api/admin/user/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,action:"set_role",is_admin})});const d=await r.json();toast(d.ok?"Role updated":d.error||"Failed",d.ok?"success":"error");loadUsers();}catch(e){toast("Network error","error");}
 }
 
 async function loadHistory(){
@@ -1003,6 +1073,28 @@ async function logout(){
     location.href = "/admin-panel";
 }
 
+
+async function loadPlatformControls(){
+  try{
+    const r=await fetch("/api/admin/controls");const d=await r.json();if(!d.ok)return;
+    const c=d.controls||{};
+    document.getElementById("ctl-registration").checked=!!c.registration_enabled;
+    document.getElementById("ctl-create").checked=c.create_enabled!==false;
+    document.getElementById("ctl-launch").checked=c.launch_enabled!==false;
+    document.getElementById("ctl-run").checked=c.run_enabled!==false;
+  }catch(e){}
+}
+async function savePlatformControls(){
+  const payload={registration_enabled:document.getElementById("ctl-registration").checked,create_enabled:document.getElementById("ctl-create").checked,launch_enabled:document.getElementById("ctl-launch").checked,run_enabled:document.getElementById("ctl-run").checked};
+  try{const r=await fetch("/api/admin/controls",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();document.getElementById("ctl-msg").textContent=d.ok?"Platform controls saved.":(d.error||"Save failed");toast(d.ok?"Platform controls saved":d.error||"Save failed",d.ok?"success":"error");}catch(e){toast("Network error","error");}
+}
+async function adminLaunch(){
+  const clan_id=document.getElementById("adm-launch-clan").value.trim();
+  const count=parseInt(document.getElementById("adm-launch-count").value,10)||0;
+  const region=document.getElementById("adm-launch-region").value;
+  if(!clan_id||count<1||count>100){toast("Enter Clan ID and a count from 1 to 100","error");return;}
+  try{const r=await fetch("/api/admin/launch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clan_id,count,region})});const d=await r.json();toast(d.ok?`Admin launch started: ${count} bots`:d.error||"Launch failed",d.ok?"success":"error");if(d.ok)refreshAll();}catch(e){toast("Network error","error");}
+}
 
 /* Global Master OFF Lock UI. Authorization must be enforced by the server. */
 let _masterLockState = { locked: false, is_super_admin: false, supported: false };
